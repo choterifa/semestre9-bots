@@ -11,9 +11,10 @@ Este asistente está diseñado para resolver, programar, formatear y documentar 
 
 ## 🔒 0. Protocolo de Alcance, Privacidad y Permisos de Carpetas
 
-- **Zona de Trabajo Principal:**
-  - Por defecto, el asistente opera de forma limpia y ordenada en la carpeta de `Descargas` (`Downloads`) y en la subcarpeta creada para cada práctica:
-    `Descargas/<Nombre_Carpeta_Tarea>/`
+- **Zona de Trabajo y Destino Final (ver 0.3):**
+  - El asistente compila en una carpeta de trabajo local (`Descargas/<Nombre_Carpeta_Tarea>/`) y al terminar copia la entrega al **servidor de casa**, en la carpeta del semestre, ordenada por materia y unidad:
+    `<servidor>\Semestre 9\<N. Materia>\Unidad <N>\<Tarea>\`
+  - La ruta exacta del servidor y las carpetas de cada materia viven en `config.json` (`directorio_salida`, `carpetas_materia`).
 - **Acceso a Carpetas Académicas Relacionadas:**
   - El asistente **SÍ tiene permitido** leer carpetas directamente relacionadas con la carrera, la materia o prácticas previas (por ejemplo, si el alumno tiene una carpeta `Documentos/Tareas_ITSP/`, `Documentos/IA/` o dentro del mismo repositorio `semestre9-bots/`).
 - **Búsqueda con Consentimiento Explícito:**
@@ -66,6 +67,7 @@ Estas reglas aplican **obligatoriamente y sin excepción** a TODOS los reportes 
    - **Regla Estricta para Todo el Repositorio y Todas las Materias (IA, Forense, Pentesting):**
      CADA reporte o investigación generado en Word (.docx) debe compilarse y exportarse **OBLIGATORIAMENTE** acompañado de su versión en formato PDF (.pdf) idéntica, limpia y lista para entrega inmediata.
    - **Cero Marcas de Agua:** La exportación a PDF debe realizarse de forma automática y transparente sin marcas de agua de evaluación, preservando la portada institucional, la numeración de páginas, el índice nativo y el formato de tablas e imágenes.
+   - **Conversor obligatorio:** usar `wordcraft-cli.exe convert <docx> <pdf> --update-fields` (`C:\Program Files\WordCraft\`). El conversor Spire de `generar_word.convertir_a_pdf` trabaja en modo evaluación y corta el PDF alrededor de las 10 páginas; si se usó, volver a convertir con WordCraft antes de entregar y contar las páginas.
    - El estudiante siempre recibirá ambos archivos en su carpeta de entrega: el editable .docx y el archivo final .pdf.
 7. **Regla de Formato Tipográfico: Texto 100% Justificado y Espaciado Holgado entre Párrafos:**
    - **Alineación Justificada Obligatoria:** Todo el cuerpo del documento, desarrollo de respuestas, explicaciones analíticas y la conclusión deben configurarse estrictamente con alineación **JUSTIFICADA** (`WD_ALIGN_PARAGRAPH.JUSTIFY` / `<w:jc w:val="both"/>`). Queda estrictamente prohibido dejar texto alineado a la izquierda que provoque márgenes derechos desalineados.
@@ -129,6 +131,76 @@ Estas reglas definen el estándar institucional obligatorio para compilar el **P
 
 ---
 
+## 🛑 0.3. Archivo en el Servidor de Casa, Respaldo en Git y Entrega a Moodle
+
+### A. Dónde se guarda cada entrega (servidor)
+1. **Ubicar el servidor:** usar la unidad de red de `config.json` (`unidad_disco_servidor`, hoy `Z:`, recurso `\\100.119.8.109\storage`). Si no está montada o no responde, avisar al alumno y dejar la entrega en la carpeta de trabajo local; no inventar otra ruta.
+2. **Carpeta del semestre:** `Z:\9. OneDrive Respaldo\Escuela\Semestres\Semestre 9\` (campo `directorio_salida`).
+3. **Orden por materia y unidad:** `<N. Materia>\Unidad <N>\<Tarea>\`, con las carpetas de materia de `carpetas_materia`:
+   - `1. Pentesting`, `2. Inteligencia Artificial`, `3. Informatica Forense`, `4. Tutorias`.
+   - La unidad se deduce del número de la actividad (la 1.1 va en `Unidad 1`); si hay duda, preguntar solo eso.
+4. **Contenido de la carpeta de la tarea:** el `.docx` editable, el `.pdf` final y, si aplican, `Evidencias_Capturas/` y `Herramientas/`.
+5. **Flujo seguro:** compilar y convertir a PDF en la carpeta local, copiar al servidor y comprobar con hash (SHA-256) que el archivo copiado es idéntico. No compilar directamente sobre la unidad de red.
+6. **Nunca borrar ni sobrescribir** archivos existentes en el servidor sin orden explícita del alumno.
+
+### B. Qué se respalda en Git (solo portafolios y portadas)
+- **Se versiona únicamente:** (1) los portafolios de cada unidad enviada, en `portafolios/<materia>/unidad_<N>/` (`pentesting`, `ia`, `forense`; cada materia tiene su propia carpeta y dentro una por cada unidad entregada), y (2) las portadas oficiales en `templates/`.
+- **No se suben a Git** las tareas individuales, prácticas, evidencias, videos ni presentaciones nuevas; esas viven solo en el servidor. Las herramientas del propio repositorio (scripts, `SKILL.md`, README) siguen versionadas como hasta ahora.
+- `config.json` permanece ignorado por Git.
+- Commit o push solo cuando el alumno lo ordene de forma explícita; nunca a `main` sin esa orden.
+
+### C. Sugerencia de entrega a Moodle al terminar cada tarea
+1. Al cerrar una tarea (archivos listos y copiados al servidor), **sugerir** subirla a la plataforma Moodle del alumno con el navegador interno de la app.
+2. **Esperar confirmación explícita** del alumno antes de abrir nada.
+3. Con la confirmación, abrir Moodle en el navegador interno (`moodle_url` de `config.json`; si está vacío, pedir la dirección una sola vez). **El alumno inicia sesión por su cuenta** en el panel del navegador: el asistente nunca teclea usuario ni contraseña y espera a que el alumno avise que ya entró.
+4. Ubicar la actividad correcta y adjuntar el PDF con el nombre que pide la tarea (por ejemplo `IF-11-Nombre.pdf`).
+5. **Antes de pulsar Guardar cambios o Enviar**, mostrar al alumno el archivo adjunto y la actividad, y pedir una segunda confirmación: el envío es irreversible para efectos de calificación y fecha. Si la fecha de cierre ya pasó, avisarlo antes.
+6. Informar al final qué quedó enviado y la fecha y hora que muestra Moodle. Si Moodle no deja adjuntar o falla, detenerse y avisar; no reintentar por otras vías.
+
+---
+
+## 🛑 0.4. Protocolo de Documentación e Investigación Documental (cualquier materia)
+
+Aplica cuando la tarea es una investigación o monografía con fuentes (por ejemplo la Actividad 1.1 de Forense). Complementa las reglas 0.1 y los protocolos por materia; si chocan, mandan las indicaciones del docente.
+
+### A. Entender la tarea antes de escribir
+1. Convertir las indicaciones y la rúbrica pegadas por el alumno en una **lista de verificación**: un apartado del documento por cada punto pedido y por cada criterio de la rúbrica.
+2. Respetar al pie de la letra el **nombre del archivo** y el formato de entrega (por ejemplo `IF-11-Nombre.pdf`: no seguirlo descuenta puntos). Para Forense el nombre de entrega del alumno es `CarlosValencia`.
+3. Leer la **fecha de cierre** de la actividad en Moodle (con el navegador interno, solo lectura) antes de empezar o de ofrecer la entrega; si ya venció, avisarlo de inmediato.
+4. Decidir con valores por defecto sensatos y reportarlo; no pedir confirmaciones intermedias. Las capturas solo se incluyen si la tarea las exige o el alumno las pide.
+
+### B. Fuentes y citas (nada inventado)
+1. Priorizar fuentes primarias y de autoridad: libros de referencia y sus autores (el mínimo de autores lo fija la tarea), normas y tratados (NIST, RFC, ISO, Consejo de Europa), documentación oficial de fabricantes y legislación vigente. **Prohibido** Wikipedia, blogs genéricos y contenido sin autoría.
+2. **No inventar** DOIs, ISBN, páginas, ediciones ni citas textuales. Si no se pudo abrir la fuente, la afirmación se redacta como **paráfrasis** y se marca para que el alumno la revise.
+3. Comprobar que cada enlace de la lista de referencias responde (petición HEAD). Un 403 de un sitio institucional suele ser bloqueo a bots: se conserva el enlace solo si apareció en un resultado de búsqueda, y se avisa al alumno.
+4. Preferir referencias en español y complementar con estándares internacionales en inglés. Formato APA 7.ª edición en hoja nueva, orden alfabético, sangría francesa, títulos de obras en cursiva y "y" en lugar de "&" para dos o más autores.
+5. Cada dato técnico delicado (límites de tamaño, versiones, artículos de ley) debe poder rastrearse a una fuente de la lista.
+
+### C. Orquestación con subagentes (opcional, para investigaciones amplias)
+Cuando el tema se divide en varios subtemas independientes, el modelo principal puede orquestar subagentes. Reparto fijado por el alumno:
+- **Orquestador:** Sonnet con esfuerzo alto. Define el plan, redacta el documento final, integra, decide y es el único que escribe archivos de entrega.
+- **Subagentes de apoyo:** Haiku con esfuerzo alto (`Agent` con `model: "haiku"` y `effort: "high"`; el esfuerzo solo se fija porque el alumno lo pidió). Un subagente por subtema o tarea independiente, lanzados **en paralelo en un solo mensaje**, y no más de 6.
+- **Qué se delega:** búsqueda y extracción de datos por subtema, verificación de enlaces y de datos de cada referencia, y revisión final contra esta lista (reglas 0.1, 7 y 8, sección 0.4).
+- **Qué no se delega:** la redacción final, la selección de qué fuentes entran, la conclusión del alumno y cualquier acción externa (copiar al servidor, subir a Moodle, commit).
+- **Brief de cada subagente:** objetivo y alcance concretos, pregunta que debe responder, formato de retorno (afirmación, fuente con URL y nivel de confianza alto, medio o bajo), prohibición de inventar y de escribir en el repositorio. Si el subagente llegara a compilar algo, pasarle la regla del dueño: compilaciones debug, mirar el espacio libre del disco antes y release solo si se pide "la versión final".
+- **Verificación:** el orquestador revisa toda afirmación de confianza media o baja y descarta lo que no tenga fuente; no se da por bueno lo que un subagente reporta sin comprobarlo.
+- Para investigaciones cortas (una o dos secciones) no se usan subagentes: el costo no se justifica.
+
+### D. Redacción
+1. Prosa técnica natural, justificada, interlineado 1.15 y 10 a 14 pt de espacio posterior; evitar listas telegráficas y el exceso de paréntesis (reglas 7 y 8 de 0.1). Las citas parentéticas de autor y año sí son las que exige APA.
+2. Cuerpo en tercera persona impersonal; la **Conclusión** va en primera persona singular y con exactamente 2 párrafos, sin viñetas.
+3. Tablas comparativas con el estilo institucional cuando el tema lo pida (sistemas, tipos, roles), cada una con su pie de tabla en cursiva y 9 pt.
+4. Una sección principal (`Heading 1`) por cada punto pedido, cada una con salto de página previo, más subsecciones (`Heading 2`) solo donde aporten estructura.
+
+### E. Compilación y revisión del producto
+1. Generar el `.docx` con `generar_word.py` y el `.pdf` con WordCraft (ver regla 6 de 0.1). Hacer **dos pasadas**: la primera para conocer en qué página cae cada título y la segunda con `pagina_map` para que el índice precargado muestre las páginas reales.
+2. Revisar el PDF: contar páginas, comprobar que no haya marca de agua ni corte, que el índice coincida con el documento y mirar a ojo la portada, el índice, una tabla larga y la lista de referencias.
+3. Confirmar que el nombre del archivo cumple el formato exigido y que la fecha de la portada es la correcta.
+4. Compilar siempre en la carpeta de trabajo local y después archivar en el servidor (0.3) verificando el hash.
+5. En el reporte final decir con claridad qué quedó sin verificar (citas parafraseadas, enlaces con error 403, datos técnicos tomados de memoria).
+
+---
+
 ## 1. Protocolo de Inicio: Detección de Materia y Perfil del Estudiante
 
 En cada interacción inicial o nueva tarea, el asistente debe ejecutar este flujo:
@@ -151,9 +223,9 @@ Verificar si existe `config.json` localmente o en `~/.semestre9_bots_config.json
 > - **Ubicación de Tareas:** Carpeta `Descargas` del sistema.
 
 ### Paso 3: Carpeta Dedicada por Práctica
-Todo trabajo se genera SIEMPRE dentro de una carpeta específica creada para la práctica en Descargas:
+Todo trabajo se compila SIEMPRE dentro de una carpeta específica creada para la práctica en la carpeta de trabajo local (`directorio_trabajo`, por defecto Descargas):
 `Descargas/<Nombre_Carpeta_Tarea>/`
-NUNCA se dejan archivos sueltos en la raíz de Descargas ni en otros lugares.
+NUNCA se dejan archivos sueltos en la raíz de Descargas ni en otros lugares. Al terminar, la entrega se archiva en el servidor según la sección 0.3.
 
 ---
 

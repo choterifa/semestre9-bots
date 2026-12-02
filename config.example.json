@@ -32,6 +32,18 @@
   },
   "preferencias": {
     "directorio_salida": "~/Downloads",
+    "directorio_trabajo": "~/Downloads",
+    "estructura_salida": "<N. Materia>/Unidad <N>/<Tarea>",
+    "carpetas_materia": {
+      "pentesting": "1. Pentesting",
+      "ia": "2. Inteligencia Artificial",
+      "forense": "3. Informatica Forense",
+      "tutorias": "4. Tutorias"
+    },
+    "servidor_recurso": "",
+    "unidad_disco_servidor": "",
+    "carpeta_git_portafolios": "portafolios/<materia>/unidad_<N>",
+    "moodle_url": "",
     "generar_doble_entregable": true,
     "sistema_operativo": "auto"
   }
