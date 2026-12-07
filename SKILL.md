@@ -131,6 +131,24 @@ Estas reglas definen el estándar institucional obligatorio para compilar el **P
 
 ---
 
+## 🛑 0.2-bis. Formato Base Oficial del Portafolio (Informática Forense y demás materias)
+
+El docente de Informática Forense (MTI. Edgar Alejandro Sagundo Duarte) entrega una **base oficial** del portafolio. Su estructura manda sobre el formato de Pentesting cuando se arma el portafolio de cualquier materia que use esa base. Plantilla limpia (sin datos personales ni firmas) en `templates/Portafolio_Base_Formato_Oficial_ITSP.docx`; el índice se actualiza al abrirla en Word.
+
+1. **Orden del documento:** portada → índice → Reglas de comportamiento → examen/evaluación diagnóstica → por cada parcial: separador, tareas → al final, tres secciones con los cuatro parciales: **Coevaluación final**, **Autoevaluación final**, **Comentarios finales** (no al cierre de cada unidad).
+2. **Portada:** título «Portafolio de evidencias» y tabla de 8 filas: nombre del estudiante (apellidos primero), matrícula, carrera, correo, asignatura, semestre, docente, correo del docente.
+3. **Reglas de comportamiento del grupo:** texto oficial de la base (7 derechos y 10 obligaciones) y dos líneas: «NOMBRE Y FIRMA DEL DOCENTE» y «NOMBRE Y FIRMA DE EL/LA ESTUDIANTE».
+   - **Firmas:** solo se pone una firma cuando el alumno entrega el archivo (PNG) de su propia firma, y la del docente únicamente si el alumno dice que el docente se la pasó. Nunca copiar firmas desde el portafolio de otro compañero. Si falta alguna, la línea queda en blanco y se avisa.
+4. **Parciales sin actividades hechas:** el separador y los títulos de cada tarea **siempre** deben estar presentes, aunque la hoja quede vacía (por ejemplo, Parcial 1 y 2 de Forense). No se inventa contenido.
+5. **Separadores de unidad:** `Parcial N` y `Unidad N: …` en **negro**, negrita, centrados vertical y horizontalmente (sección propia con `<w:vAlign w:val="center"/>`; se comprobó que WordCraft la respeta). Solo la sección de la portada conserva `titlePg`.
+6. **Títulos y subtítulos:** siempre en **negrita**, en todo el documento, y también en los estilos de Word (Título 1-3, TDC 1-2) para que sobreviva a «Actualizar índice». El **índice (título y entradas) va en negro**, las entradas de segundo nivel un punto más chicas para que no se partan.
+7. **Coevaluación final:** solo aplica si hubo trabajo en equipo. Si no lo hubo, la tabla (COMPETENCIA / Puntuación por integrante / Promedio) queda **sin integrantes ni puntuaciones**, con «Sin integrantes» y la nota «No aplica». Si la actividad en Moodle dice «En equipo», avisar al alumno antes de dejarla vacía.
+8. **Autoevaluación final:** **siempre se incluye** (es personal), en los cuatro parciales: tabla COMPETENCIA / Autoevaluación (Nunca, Ocasionalmente, Frecuentemente, Siempre) con las 6 competencias de la base y 6 en «Siempre» (total 36).
+9. **Comentarios finales:** tres preguntas por parcial («¿Qué es lo nuevo que aprendiste de la unidad?», «¿Estuvo adecuado la metodología que empleo el docente, por qué?», «¿Qué se podría mejorar en esta unidad?»). Respuestas en primera persona y solo de los parciales realizados; los demás quedan con las preguntas vacías.
+10. **Moodle:** el portafolio acepta un solo PDF de máximo 10 MB. Si pasa de ese tamaño, comprimir solo las páginas pesadas (imágenes) y no todo el PDF, porque se rompe el membrete. Subir como **borrador** y mostrárselo al alumno; «Enviar tarea» (declaración de originalidad, bloquea la edición) solo cuando el alumno diga que ya revisó y lo ordene (en ese caso se marca la declaración y se envía, y se informa el estado y la hora que muestra Moodle).
+
+---
+
 ## 🛑 0.3. Archivo en el Servidor de Casa, Respaldo en Git y Entrega a Moodle
 
 ### A. Dónde se guarda cada entrega (servidor)

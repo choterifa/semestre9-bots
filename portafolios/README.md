@@ -68,3 +68,17 @@ portafolios/
 
 7. **Doble Entregable:**
    - Versión editable `.docx` y versión final `.pdf` compilada con `wordcraft-cli.exe convert <docx> <pdf> --update-fields`.
+
+---
+
+## Formato Base Oficial (Informática Forense y otras materias)
+
+Cuando la materia entrega su propia base de portafolio (Informática Forense, MTI. Edgar Alejandro Sagundo Duarte), esta estructura manda sobre las reglas de Pentesting de arriba. Plantilla limpia, sin datos personales ni firmas: `templates/Portafolio_Base_Formato_Oficial_ITSP.docx` (el índice se actualiza al abrirla en Word).
+
+- **Orden:** portada (tabla de datos) → índice → Reglas de comportamiento del grupo (texto oficial con líneas de firma del docente y del estudiante) → examen diagnóstico → cada parcial (separador + tareas) → al final **Coevaluación final**, **Autoevaluación final** y **Comentarios finales**, cada una con los parciales 1 a 4.
+- **Separadores de unidad:** negro, negrita, centrados vertical y horizontalmente (sección con `vAlign center`).
+- **Títulos y subtítulos:** siempre en negrita (también en los estilos de Word); índice completo en negro.
+- **Parciales sin actividades hechas:** se conservan el separador y los títulos de tarea con la hoja vacía.
+- **Coevaluación:** solo si hubo trabajo en equipo; si no, tabla sin integrantes ni puntuaciones. **Autoevaluación:** siempre, con 6 en «Siempre» (total 36).
+- **Firmas:** solo con el archivo que el alumno entregue de su propia firma y, la del docente, solo si el alumno indica que el docente se la pasó. Nunca copiadas del portafolio de otro compañero.
+- **Moodle:** un PDF de máximo 10 MB; si pesa más, comprimir solo las páginas con imágenes.
